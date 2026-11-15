@@ -1,0 +1,12 @@
+# 文本文件统一使用 LF 换行；PNG 等二进制文件不做文本转换。
+* text=auto
+*.py text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.csv text eol=lf
+*.sh text eol=lf
+*.ps1 text eol=lf
+*.cmd text eol=crlf
+.python-version text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf

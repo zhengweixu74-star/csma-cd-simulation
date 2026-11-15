@@ -1,0 +1,21 @@
+# Python 缓存与虚拟环境
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.tools/
+
+# 工具缓存与本机配置
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.idea/
+.vscode/
+.DS_Store
+
+# 本地凭据
+.env
+.env.*
+!.env.example
+
+# 实验数据、最终曲线和报告需要保留，不忽略 data/、figures/、docs/。
