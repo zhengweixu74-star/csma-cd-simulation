@@ -2,7 +2,7 @@
 
 计算机网络课程设计。使用 Python 模拟 CSMA/CD 的标准二进制指数退避算法，设计基于冲突历史的自适应退避策略，并使用 matplotlib 绘制信道利用率对比曲线。
 
-当前阶段：共享仿真（`simulation.py`）和标准退避（`baseline.py`）已实现；自适应策略、实验执行及绘图尚未实现。`data/results.csv` 仅包含字段表头，没有实验结果。
+当前阶段：共享仿真（`simulation.py`）、标准退避（`baseline.py`）、自适应策略（`adaptive.py`）和对比实验（`experiments.py`）已实现；`data/results.csv` 已包含 4 种站点数量 × 10 档负载 × 10 组种子的 800 次运行结果。绘图脚本 `plot.py` 由钟妍完成，尚未实现。
 
 ## 课设要求
 
@@ -40,15 +40,20 @@ csma-cd-simulation/
 ├── baseline.py         # 郑炜旭：标准二进制指数退避
 ├── adaptive.py         # 钟东宇：自适应退避
 ├── experiments.py      # 钟东宇：实验执行与数据导出
+├── analysis.py         # 钟东宇：分组统计、配对检验与分析图
+├── tests/
+│   └── test_adaptive.py # 钟东宇：自适应策略单元测试
 ├── plot.py             # 钟妍：读取数据并绘图
 ├── data/
 │   ├── README.md       # 数据字段和统计口径
-│   └── results.csv     # 实验数据表，目前仅有表头
+│   ├── results.csv     # 逐次运行结果，800 行
+│   └── summary.csv     # 按条件分组的均值与标准差
 ├── figures/            # 对比曲线输出目录
 └── docs/
     ├── environment.md  # Mac / Windows 安装与验收要求
     ├── report.md       # 报告结构与各章节负责人
-    └── checks.md       # 基础检查清单与记录
+    ├── checks.md       # 基础检查清单与记录
+    └── zhongdongyu.md  # 钟东宇工作报告
 ```
 
 ## 环境准备与运行入口
@@ -65,14 +70,15 @@ bash setup_macos.sh
 
 两种系统都直接调用项目解释器，无需激活环境。每个人分别创建 `.venv`，不复制或上传环境目录。Windows 的 `.tools` 保存安装工具和 Python 本体，也不上传。
 
-完成算法和脚本实现后，计划使用以下入口：
+实验与数据分析入口：
 
 ```bash
 .venv/bin/python experiments.py
+.venv/bin/python analysis.py
 .venv/bin/python plot.py
 ```
 
-以上为 Mac 命令，Windows 将 `.venv/bin/python` 替换为 `.\.venv\Scripts\python.exe`。目前两个入口均会提示“尚未实现”并退出，不会生成实验数据或曲线。
+以上为 Mac 命令，Windows 将 `.venv/bin/python` 替换为 `.\.venv\Scripts\python.exe`。`experiments.py` 会生成 `data/results.csv` 和 `data/summary.csv`；`analysis.py` 生成 `figures/zd_*.png` 并打印统计表；`plot.py` 由钟妍完成，目前仍会提示“尚未实现”。
 
 ## 仿真与数据约定
 
@@ -90,7 +96,7 @@ bash setup_macos.sh
 
 返回结果与 CSV 的字段保持一致，详见 [实验数据说明](data/README.md)。钟东宇将结果写入 `data/results.csv`，钟妍读取该文件绘图。
 
-建议起始实验采用站点数量 2、5、10、20，并覆盖低、中、高负载。具体负载取值、仿真时长和重复次数由郑炜旭、钟东宇在实验前统一并写入报告。
+建议起始实验采用站点数量 2、5、10、20，并覆盖低、中、高负载。本次实验实际采用归一化输入流量 G = 0.2～5.0 共 10 档、每条件 10 组种子、每仿真 100000 个时间步，参数和结果分析见 [钟东宇工作报告](docs/zhongdongyu.md)。
 
 ## 协作流程
 
