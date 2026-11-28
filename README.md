@@ -2,7 +2,7 @@
 
 计算机网络课程设计。使用 Python 模拟 CSMA/CD 的标准二进制指数退避算法，设计基于冲突历史的自适应退避策略，并使用 matplotlib 绘制信道利用率对比曲线。
 
-当前阶段：文件结构和接口骨架已初始化；仿真算法、实验执行及绘图尚未实现。`data/results.csv` 仅包含字段表头，没有实验结果。
+当前阶段：共享仿真（`simulation.py`）和标准退避（`baseline.py`）已实现；自适应策略、实验执行及绘图尚未实现。`data/results.csv` 仅包含字段表头，没有实验结果。
 
 ## 课设要求
 
@@ -80,9 +80,12 @@ bash setup_macos.sh
 
 - `station_count`：参与仿真的站点数量。
 - `load`：每个站点在一个时间步内产生一个新帧的概率，取值为 0～1。两种算法使用相同的流量生成规则。
-- `duration_slots`：仿真总时间步数。每个时间步代表的实际时间、帧发送时长和传播延迟由郑炜旭在仿真模型中明确。
+- `duration_slots`：仿真总时间步数。一个时间步为 51.2 μs 的争用时隙，一帧固定占用 10 个时间步，传播延迟不超过半个时间步，详见 [报告第 3 节](docs/report.md)。
 - `seed`：控制随机过程的整数种子。钟东宇在相同实验条件下使用多组种子重复运行。
-- `strategy`：使用 `baseline` 或 `adaptive`。
+- `strategy`：使用 `baseline` 或 `adaptive`。`adaptive` 对应 `adaptive.AdaptiveBackoff`，需要无参数构造，并提供与 `baseline.BinaryExponentialBackoff` 相同的两个方法：
+  - `on_collision(collisions, rng)`：当前帧第 `collisions` 次连续冲突后调用，返回等待的时间步数，返回 `None` 表示丢弃当前帧。随机数只从传入的 `rng` 取得。
+  - `on_success()`：本站点一帧发送成功后调用。
+  - 每个站点持有一个独立实例，所以实例可以保存该站点的冲突历史。
 - 信道利用率：成功传输占用的时间步数 ÷ 仿真总时间步数。冲突和等待占用的时间不计入成功传输时间。
 
 返回结果与 CSV 的字段保持一致，详见 [实验数据说明](data/README.md)。钟东宇将结果写入 `data/results.csv`，钟妍读取该文件绘图。
