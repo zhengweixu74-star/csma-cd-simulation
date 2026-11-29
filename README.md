@@ -2,7 +2,7 @@
 
 计算机网络课程设计。使用 Python 模拟 CSMA/CD 的标准二进制指数退避算法，设计基于冲突历史的自适应退避策略，并使用 matplotlib 绘制信道利用率对比曲线。
 
-当前阶段：共享仿真（`simulation.py`）、标准退避（`baseline.py`）、自适应策略（`adaptive.py`）和对比实验（`experiments.py`）已实现；`data/results.csv` 已包含 4 种站点数量 × 10 档负载 × 10 组种子的 800 次运行结果。绘图脚本 `plot.py` 由钟妍完成，尚未实现。
+当前阶段：共享仿真（`simulation.py`）、标准退避（`baseline.py`）、自适应策略（`adaptive.py`）、对比实验（`experiments.py`）和对比曲线绘制（`plot.py`）已实现；`data/results.csv` 已包含 4 种站点数量 × 10 档负载 × 10 组种子的 800 次运行结果，基础检查已全部通过，报告各章节已填写完成。
 
 ## 课设要求
 
@@ -48,7 +48,7 @@ csma-cd-simulation/
 │   ├── README.md       # 数据字段和统计口径
 │   ├── results.csv     # 逐次运行结果，800 行
 │   └── summary.csv     # 按条件分组的均值与标准差
-├── figures/            # 对比曲线输出目录
+├── figures/            # 对比曲线（utilization_n*.png）和分析图（zd_*.png）
 └── docs/
     ├── environment.md  # Mac / Windows 安装与验收要求
     ├── report.md       # 报告结构与各章节负责人
@@ -78,7 +78,7 @@ bash setup_macos.sh
 .venv/bin/python plot.py
 ```
 
-以上为 Mac 命令，Windows 将 `.venv/bin/python` 替换为 `.\.venv\Scripts\python.exe`。`experiments.py` 会生成 `data/results.csv` 和 `data/summary.csv`；`analysis.py` 生成 `figures/zd_*.png` 并打印统计表；`plot.py` 由钟妍完成，目前仍会提示“尚未实现”。
+以上为 Mac 命令，Windows 将 `.venv/bin/python` 替换为 `.\.venv\Scripts\python.exe`。`experiments.py` 会生成 `data/results.csv` 和 `data/summary.csv`；`analysis.py` 生成 `figures/zd_*.png` 并打印统计表；`plot.py` 为每种站点数量生成一张对比曲线 `figures/utilization_n{站点数}.png`。
 
 ## 仿真与数据约定
 
